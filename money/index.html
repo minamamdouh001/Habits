@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="فلوسي">
 <meta name="description" content="إدارة الحسابات والدخل والمصروف مع تحليل شهري وسنوي">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <title>فلوسي · إدارة المصروف والدخل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1750,6 +1753,13 @@ document.addEventListener("keydown", function(e){
 });
 
 render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js", {scope:"./"}).catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
