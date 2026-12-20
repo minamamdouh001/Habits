@@ -885,7 +885,9 @@ function conclusion(st, bs){
   var bySub = groupSum(st.exp, function(t){ return t.s; }).sort(function(a,b){ return b.value - a.value; });
   if (bySub.length && st.total){
     var top = bySub[0], share = Math.round(top.value / st.total * 100);
-    parts.push(share >= 50 ? "بند واحد واخد " + share + "% من صرفك: " + top.name + "." : "صرفك متوزع، وأكبر بند " + top.name + " واخد " + share + "%.");
+    if (share >= 90) parts.push("كل صرفك تقريبًا في بند واحد: " + top.name + " (" + share + "%).");
+    else if (share >= 50) parts.push("أكتر من نص صرفك في بند واحد: " + top.name + " (" + share + "%).");
+    else parts.push("صرفك متوزع، وأكبر بند " + top.name + " واخد " + share + "%.");
   }
   if (st.alt > 0) parts.push("لو استبدلت البنود اللي ليها بديل، تصرفك ينزل لـ " + fmt(Math.max(st.total - st.alt, 0)) + " ج.م.");
   if (bs.over.length) parts.push("وفيه " + bs.over.length + " " + plural(bs.over.length, "بند", "بنود") + " عدّى الميزانية.");
